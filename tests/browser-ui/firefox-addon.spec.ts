@@ -29,10 +29,10 @@ test("installs the Firefox add-on and copies through manifest-driven scripts", a
     // When: The native Copy Link shortcut is pressed.
     await pressShortcut("Copylink Firefox native shortcut", "alt+l");
 
-    // Then: The clipboard contains the title and HTML link through the installed add-on.
+    // Then: The clipboard contains a Markdown link and an HTML link through the installed add-on.
     await expect
       .poll(() => readNativeClipboard())
-      .toBe("Copylink Firefox native shortcut");
+      .toBe(`[Copylink Firefox native shortcut](${fixtureUrl})`);
     await expect
       .poll(() => readNativeClipboard("text/html"))
       .toContain(

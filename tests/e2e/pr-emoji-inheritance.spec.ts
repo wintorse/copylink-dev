@@ -1,4 +1,10 @@
-import { expect, readClipboardHtml, test, triggerCommand } from "./fixtures";
+import {
+  expect,
+  readClipboardHtml,
+  readClipboardText,
+  test,
+  triggerCommand,
+} from "./fixtures";
 
 test("unset PR status emoji inherits changes to the common emoji after saving", async ({
   context,
@@ -48,6 +54,12 @@ test("unset PR status emoji inherits changes to the common emoji after saving", 
     });
   });
   await page.goto("https://github.com/a/b/pull/1");
+  // When: The Slack copy shortcut runs on the merged pull request.
   await triggerCommand(sw, page, "copy-link-for-slack");
+
+  // Then: Both clipboard formats use the inherited emoji.
+  expect(await readClipboardText(page)).toMatch(
+    /^:new: \[.+\]\(https:\/\/github\.com\/a\/b\/pull\/1\)$/,
+  );
   expect(await readClipboardHtml(page)).toContain(":new:");
 });

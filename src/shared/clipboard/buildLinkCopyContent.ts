@@ -17,6 +17,7 @@ type LinkCopyOptions = {
   url: string;
   format: LinkFormat;
   emojiName?: string;
+  markdownPlainText?: boolean;
 };
 
 const escapeHtml = (str: string): string =>
@@ -46,6 +47,7 @@ export const buildLinkCopyContent = ({
   url,
   format,
   emojiName = "",
+  markdownPlainText = false,
 }: LinkCopyOptions): CopyContent => {
   switch (format) {
     case "plainUrl":
@@ -67,14 +69,15 @@ export const buildLinkCopyContent = ({
       const htmlLink = `<a href="${escapeHtml(url)}">${escapeHtml(title)}</a>&nbsp;`;
       if (format === "html") {
         return {
-          text: title,
+          text: markdownPlainText ? buildMarkdownLink(title, url) : title,
           html: htmlLink,
           fallbackSpec: { type: "link", title, url },
         };
       }
       const emojiPrefix = emojiName ? `${escapeHtml(emojiName)}&nbsp;` : "";
+      const textPrefix = markdownPlainText && emojiName ? `${emojiName} ` : "";
       return {
-        text: buildMarkdownLink(title, url),
+        text: `${textPrefix}${buildMarkdownLink(title, url)}`,
         html: `${emojiPrefix}${htmlLink}`,
         fallbackSpec: { type: "linkWithEmoji", title, url, emojiName },
       };

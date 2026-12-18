@@ -44,11 +44,11 @@ test("native shortcuts grant activeTab to the unmodified Chrome build", async ()
     // When: The native Copy Link shortcut is pressed.
     await pressShortcut("Copylink Chrome native shortcut", "alt+l");
 
-    // Then: activeTab is granted, and the clipboard contains the title and HTML link.
+    // Then: activeTab is granted, and the clipboard contains a Markdown link and an HTML link.
     await expect.poll(getActiveUrl).toBe(fixtureUrl);
     await expect
       .poll(() => readNativeClipboard())
-      .toBe("Copylink Chrome native shortcut");
+      .toBe(`[Copylink Chrome native shortcut](${fixtureUrl})`);
     await expect
       .poll(() => readNativeClipboard("text/html"))
       .toContain(`<a href="${fixtureUrl}">Copylink Chrome native shortcut</a>`);

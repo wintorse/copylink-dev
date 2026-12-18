@@ -8,6 +8,8 @@ for (const command of ["copy-title", "copy-link"] as const) {
     page,
   }) => {
     await page.goto("http://127.0.0.1:4173/");
+    const expectedText =
+      command === "copy-link" ? `[Test Title](${page.url()})` : "Test Title";
     await page.evaluate((cmd) => {
       const button = document.createElement("button");
       button.id = "copy-test";
@@ -52,7 +54,7 @@ for (const command of ["copy-title", "copy-link"] as const) {
       "true",
     );
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "Test Title",
+      expectedText,
     );
     if (command === "copy-link") {
       const html = await page.evaluate(async () => {
@@ -78,7 +80,7 @@ for (const command of ["copy-title", "copy-link"] as const) {
       "true",
     );
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-      "Test Title",
+      expectedText,
     );
     if (command === "copy-link") {
       const html = await page.evaluate(async () => {

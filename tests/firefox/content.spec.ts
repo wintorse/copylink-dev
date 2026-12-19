@@ -9,7 +9,7 @@ for (const command of ["copy-title", "copy-link"] as const) {
   }) => {
     await page.goto("http://127.0.0.1:4173/");
     const expectedText =
-      command === "copy-link" ? `[Test Title](${page.url()})` : "Test Title";
+      command === "copy-link" ? `[Test Title](${page.url()}) ` : "Test Title";
     await page.evaluate((cmd) => {
       const button = document.createElement("button");
       button.id = "copy-test";

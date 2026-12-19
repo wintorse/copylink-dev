@@ -48,7 +48,7 @@ test.describe("HTTP site (navigator.clipboard unavailable)", () => {
 
     // Then: The HTTPS page can read a Markdown link and an HTML anchor.
     const text = await readClipboardText(clipboardPage);
-    expect(text).toBe(`[${HTTP_TITLE}](${httpPage.url()})`);
+    expect(text).toBe(`[${HTTP_TITLE}](${httpPage.url()}) `);
 
     const html = await readClipboardHtml(clipboardPage);
     expect(html).not.toBeNull();

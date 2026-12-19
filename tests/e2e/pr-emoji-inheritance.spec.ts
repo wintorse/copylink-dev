@@ -59,7 +59,7 @@ test("unset PR status emoji inherits changes to the common emoji after saving", 
 
   // Then: Both clipboard formats use the inherited emoji.
   expect(await readClipboardText(page)).toMatch(
-    /^:new: \[.+\]\(https:\/\/github\.com\/a\/b\/pull\/1\)$/,
+    /^:new: \[.+\]\(https:\/\/github\.com\/a\/b\/pull\/1\) $/,
   );
   expect(await readClipboardHtml(page)).toContain(":new:");
 });

@@ -236,7 +236,7 @@ test.describe("Site-specific title formatting and emoji", () => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
 
     await triggerCommand(sw, page, "copy-link");
-    expect(await readClipboardText(page)).toBe(`[${title}](${url})`);
+    expect(await readClipboardText(page)).toBe(`[${title}](${url}) `);
     const linkHtml = await readClipboardHtml(page);
     expect(linkHtml).toContain(title);
     expect(linkHtml).toContain(`href="${url}"`);
@@ -296,7 +296,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     ).toBeVisible();
 
     await triggerCommand(sw, page, "copy-link");
-    expect(await readClipboardText(page)).toBe(`[Create order](${page.url()})`);
+    expect(await readClipboardText(page)).toBe(
+      `[Create order](${page.url()}) `,
+    );
     expect(await readClipboardHtml(page)).toContain(
       'href="https://redocly.github.io/redoc/orders/createorder"',
     );
@@ -316,7 +318,7 @@ test.describe("Site-specific title formatting and emoji", () => {
 
     await triggerCommand(sw, page, "copy-link");
     expect(await readClipboardText(page)).toBe(
-      `[Retrieve an order](${page.url()})`,
+      `[Retrieve an order](${page.url()}) `,
     );
     expect(await readClipboardHtml(page)).toContain(
       'href="https://redocly.github.io/redoc/orders/getorderbyid"',
@@ -497,7 +499,7 @@ test.describe("Site-specific title formatting and emoji", () => {
 
     // Then: The Markdown link uses the Asana task title.
     const text = await readClipboardText(page);
-    expect(text).toBe(`[My Asana Task](${page.url()})`);
+    expect(text).toBe(`[My Asana Task](${page.url()}) `);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");
@@ -542,7 +544,7 @@ test.describe("Site-specific title formatting and emoji", () => {
 
     // Then: The Markdown link uses the Backlog issue title.
     const text = await readClipboardText(page);
-    expect(text).toBe(`[My Backlog Issue](${page.url()})`);
+    expect(text).toBe(`[My Backlog Issue](${page.url()}) `);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");

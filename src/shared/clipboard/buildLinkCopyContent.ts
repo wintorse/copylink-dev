@@ -69,7 +69,7 @@ export const buildLinkCopyContent = ({
       const htmlLink = `<a href="${escapeHtml(url)}">${escapeHtml(title)}</a>&nbsp;`;
       if (format === "html") {
         return {
-          text: markdownPlainText ? buildMarkdownLink(title, url) : title,
+          text: markdownPlainText ? `${buildMarkdownLink(title, url)} ` : title,
           html: htmlLink,
           fallbackSpec: { type: "link", title, url },
         };
@@ -77,7 +77,7 @@ export const buildLinkCopyContent = ({
       const emojiPrefix = emojiName ? `${escapeHtml(emojiName)}&nbsp;` : "";
       const textPrefix = emojiName ? `${emojiName} ` : "";
       return {
-        text: `${textPrefix}${buildMarkdownLink(title, url)}`,
+        text: `${textPrefix}${buildMarkdownLink(title, url)} `,
         html: `${emojiPrefix}${htmlLink}`,
         fallbackSpec: { type: "linkWithEmoji", title, url, emojiName },
       };

@@ -17,9 +17,11 @@ This document records Chrome Web Store listing copy and the source-backed inform
 
 Copy titled link with a keyboard shortcut and paste it into Slack, documents, or other tools.
 
-Copy a page link, a link with a configurable Slack emoji, or the page title alone. On supported sites, copy a formatted title that includes useful details such as an issue or pull request number. Customize emojis for GitHub pull requests in Draft, Open, Merged, and Closed states.
+Copy a page link, a link with a configurable Slack emoji, or the page title alone. The link shortcuts also provide Markdown text for apps that paste plain text. On supported sites, copy a formatted title that includes useful details such as an issue or pull request number. Customize emojis for GitHub pull requests in Draft, Open, Merged, and Closed states.
 
 Copy link to selected Google Sheets ranges in HTML, HTML with a Slack emoji, Markdown, or plain URL format. Choose emojis and custom website URL patterns in the extension settings, and import or export those settings to share them between installations.
+
+For Google Sheets range links copied as HTML with an emoji, the plain-text Markdown version also includes the emoji.
 
 Supported sites include Google Sheets, Docs, Slides, Drive, GitHub, Jira, Asana, Backlog, Redmine and RedMica, and ReDoc API documentation. Other websites use the page title.
 

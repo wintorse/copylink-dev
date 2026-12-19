@@ -15,7 +15,7 @@ test.describe("Core commands on the e2e fixture page", () => {
     });
   });
 
-  test("copy-link copies title as text and HTML anchor", async ({
+  test("copy-link copies a Markdown link and HTML anchor", async ({
     sw,
     context,
   }) => {
@@ -28,9 +28,9 @@ test.describe("Core commands on the e2e fixture page", () => {
     // When: The copy-link command is executed.
     await triggerCommand(sw, page, "copy-link");
 
-    // Then: The clipboard contains the page title as text and an HTML anchor.
+    // Then: The clipboard contains a Markdown link and an HTML anchor.
     const text = await readClipboardText(page);
-    expect(text).toBe(fixtureTitle);
+    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl}) `);
 
     const html = await readClipboardHtml(page);
     expect(html).not.toBeNull();
@@ -71,8 +71,7 @@ test.describe("Core commands on the e2e fixture page", () => {
 
     // Then: The clipboard contains a Markdown link as text and an HTML anchor.
     const text = await readClipboardText(page);
-    // Default format is htmlWithEmoji → plain text is markdown
-    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl})`);
+    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl}) `);
 
     const html = await readClipboardHtml(page);
     expect(html).not.toBeNull();

@@ -31,12 +31,12 @@ const makeDeps = (overrides?: Partial<CopyTextLinkDeps>): CopyTextLinkDeps => ({
 // ──────────────────────────────────────────────
 
 describe("copyTextLinkCore / copy-link", () => {
-  it("copies title as text and HTML anchor, then notifies success", async () => {
+  it("copies a Markdown link and HTML anchor, then notifies success", async () => {
     const deps = makeDeps();
     await copyTextLinkCore("copy-link", deps);
 
     expect(deps.copy).toHaveBeenCalledWith(
-      "Test Title",
+      "[Test Title](https://example.com/) ",
       '<a href="https://example.com/">Test Title</a>&nbsp;',
       expect.any(Object), // fallbackElement created by createFallbackElement
     );
@@ -90,7 +90,7 @@ describe("copyTextLinkCore / copy-title", () => {
 // ──────────────────────────────────────────────
 
 describe("copyTextLinkCore / copy-link-for-slack", () => {
-  it("copies Markdown text and HTML with emoji prefix", async () => {
+  it("copies both Markdown and HTML with an emoji prefix", async () => {
     const deps = makeDeps({
       getEmojiName: vi.fn().mockResolvedValue(":github:"),
     });
@@ -98,7 +98,7 @@ describe("copyTextLinkCore / copy-link-for-slack", () => {
     await copyTextLinkCore("copy-link-for-slack", deps);
 
     expect(deps.copy).toHaveBeenCalledWith(
-      "[Test Title](https://example.com/)",
+      ":github: [Test Title](https://example.com/) ",
       expect.stringContaining(":github:"),
       expect.any(Object),
     );
@@ -145,7 +145,7 @@ describe("copyTextLinkCore / copy-google-sheets-range", () => {
     },
     {
       format: "htmlWithEmoji",
-      text: "[Test Title](https://docs.google.com/spreadsheets/d/abc/edit#gid=0&range=A1:B5)",
+      text: ":google_sheets: [Test Title](https://docs.google.com/spreadsheets/d/abc/edit#gid=0&range=A1:B5) ",
       html: ':google_sheets:&nbsp;<a href="https://docs.google.com/spreadsheets/d/abc/edit#gid=0&amp;range=A1:B5">Test Title</a>&nbsp;',
     },
   ])(

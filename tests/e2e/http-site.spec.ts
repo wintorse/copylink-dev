@@ -46,9 +46,9 @@ test.describe("HTTP site (navigator.clipboard unavailable)", () => {
     // When: The copy-link command is executed on the HTTP page.
     await triggerCommand(sw, httpPage, "copy-link");
 
-    // Then: The HTTPS page can read the title as text and an HTML anchor.
+    // Then: The HTTPS page can read a Markdown link and an HTML anchor.
     const text = await readClipboardText(clipboardPage);
-    expect(text).toBe(HTTP_TITLE);
+    expect(text).toBe(`[${HTTP_TITLE}](${httpPage.url()}) `);
 
     const html = await readClipboardHtml(clipboardPage);
     expect(html).not.toBeNull();

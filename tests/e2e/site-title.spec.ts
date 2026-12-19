@@ -25,9 +25,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     // When: The copy-link command is executed.
     await triggerCommand(sw, page, "copy-link");
 
-    // Then: The copied text starts with the pull request number and title.
+    // Then: The Markdown link label starts with the pull request number and title.
     const text = await readClipboardText(page);
-    expect(text).toMatch(/^#52 .+/);
+    expect(text).toMatch(/^\[#52 .+/);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");
@@ -82,9 +82,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     // When: The copy-link command is executed.
     await triggerCommand(sw, page, "copy-link");
 
-    // Then: The copied text starts with the issue number and title.
+    // Then: The Markdown link label starts with the issue number and title.
     const text = await readClipboardText(page);
-    expect(text).toMatch(/^#54 .+/);
+    expect(text).toMatch(/^\[#54 .+/);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");
@@ -236,7 +236,7 @@ test.describe("Site-specific title formatting and emoji", () => {
     await page.goto(url, { waitUntil: "domcontentloaded" });
 
     await triggerCommand(sw, page, "copy-link");
-    expect(await readClipboardText(page)).toBe(title);
+    expect(await readClipboardText(page)).toBe(`[${title}](${url}) `);
     const linkHtml = await readClipboardHtml(page);
     expect(linkHtml).toContain(title);
     expect(linkHtml).toContain(`href="${url}"`);
@@ -296,7 +296,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     ).toBeVisible();
 
     await triggerCommand(sw, page, "copy-link");
-    expect(await readClipboardText(page)).toBe("Create order");
+    expect(await readClipboardText(page)).toBe(
+      `[Create order](${page.url()}) `,
+    );
     expect(await readClipboardHtml(page)).toContain(
       'href="https://redocly.github.io/redoc/orders/createorder"',
     );
@@ -315,7 +317,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     await expect(activeTitle).toHaveText("Retrieve an order");
 
     await triggerCommand(sw, page, "copy-link");
-    expect(await readClipboardText(page)).toBe("Retrieve an order");
+    expect(await readClipboardText(page)).toBe(
+      `[Retrieve an order](${page.url()}) `,
+    );
     expect(await readClipboardHtml(page)).toContain(
       'href="https://redocly.github.io/redoc/orders/getorderbyid"',
     );
@@ -493,9 +497,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     // When: The copy-link command is executed.
     await triggerCommand(sw, page, "copy-link");
 
-    // Then: The copied text is the Asana task title.
+    // Then: The Markdown link uses the Asana task title.
     const text = await readClipboardText(page);
-    expect(text).toBe("My Asana Task");
+    expect(text).toBe(`[My Asana Task](${page.url()}) `);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");
@@ -538,9 +542,9 @@ test.describe("Site-specific title formatting and emoji", () => {
     // When: The copy-link command is executed.
     await triggerCommand(sw, page, "copy-link");
 
-    // Then: The copied text is the Backlog issue title.
+    // Then: The Markdown link uses the Backlog issue title.
     const text = await readClipboardText(page);
-    expect(text).toBe("My Backlog Issue");
+    expect(text).toBe(`[My Backlog Issue](${page.url()}) `);
 
     // When: The copy-link-for-slack command is executed.
     await triggerCommand(sw, page, "copy-link-for-slack");

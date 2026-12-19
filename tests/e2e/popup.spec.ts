@@ -18,36 +18,53 @@ test.describe("Popup settings page", () => {
     extensionId,
     context,
   }) => {
-    // Given: The popup settings page is open with the link format controls visible.
+    // Given: The popup opens while its link format setting is still loading.
     const page = await context.newPage();
+    await page.addInitScript(() => {
+      const storage = chrome.storage.local;
+      const get = storage.get.bind(storage);
+      const linkFormatReady = new Promise<void>((resolve) => {
+        window.addEventListener("test:release-link-format", () => resolve(), {
+          once: true,
+        });
+      });
+      Object.assign(storage, {
+        get(key: string, callback: (items: Record<string, unknown>) => void) {
+          if (key === "copylinkdevLinkFormat") {
+            void linkFormatReady.then(() => get(key, callback));
+            return;
+          }
+          get(key, callback);
+        },
+      });
+    });
     await page.goto(`chrome-extension://${extensionId}/popup.html`, {
       waitUntil: "domcontentloaded",
     });
-
-    // When: The markdown radio is selected.
-    await page.click("#linkFormat-markdown");
-
-    // Then: The markdown format is persisted to extension storage.
-    const stored = await sw.evaluate(async () => {
-      return new Promise((resolve) => {
-        chrome.storage.local.get("copylinkdevLinkFormat", (data) => {
-          resolve(data.copylinkdevLinkFormat);
-        });
+    const markdown = page.locator("#linkFormat-markdown");
+    const readFormat = () =>
+      sw.evaluate(async () => {
+        const stored = await chrome.storage.local.get("copylinkdevLinkFormat");
+        return stored.copylinkdevLinkFormat;
       });
-    });
-    expect(stored).toBe("markdown");
 
-    // When: The plainUrl radio is selected.
-    await page.click("#linkFormat-plainUrl");
-    const stored2 = await sw.evaluate(async () => {
-      return new Promise((resolve) => {
-        chrome.storage.local.get("copylinkdevLinkFormat", (data) => {
-          resolve(data.copylinkdevLinkFormat);
-        });
-      });
-    });
-    // Then: The plainUrl format is persisted to extension storage.
-    expect(stored2).toBe("plainUrl");
+    // Then: Link format choices are unavailable until the setting is loaded.
+    await expect(markdown).toBeDisabled();
+
+    // When: Loading completes and the Markdown radio is selected.
+    await page.evaluate(() =>
+      window.dispatchEvent(new Event("test:release-link-format")),
+    );
+    await markdown.check();
+
+    // Then: The Markdown format is persisted to extension storage.
+    await expect.poll(readFormat).toBe("markdown");
+
+    // When: The plain URL radio is selected.
+    await page.locator("#linkFormat-plainUrl").check();
+
+    // Then: The plain URL format is persisted to extension storage.
+    await expect.poll(readFormat).toBe("plainUrl");
   });
 
   test("exports emoji names and custom regexes to the clipboard", async ({

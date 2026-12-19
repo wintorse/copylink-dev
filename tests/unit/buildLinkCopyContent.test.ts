@@ -33,7 +33,7 @@ describe("buildLinkCopyContent", () => {
     });
   });
 
-  it("builds emoji HTML with Markdown as plain text", () => {
+  it("adds the emoji to both HTML and plain text", () => {
     expect(
       buildLinkCopyContent({
         title,
@@ -42,7 +42,7 @@ describe("buildLinkCopyContent", () => {
         emojiName: ":link:",
       }),
     ).toEqual({
-      text: "[Test Title](https://example.com/)",
+      text: ":link: [Test Title](https://example.com/)",
       html: ':link:&nbsp;<a href="https://example.com/">Test Title</a>&nbsp;',
       fallbackSpec: { type: "linkWithEmoji", title, url, emojiName: ":link:" },
     });
@@ -66,7 +66,7 @@ describe("buildLinkCopyContent", () => {
       emojiName: ':<emoji&">:',
     };
     expect(buildLinkCopyContent(options)).toEqual({
-      text: '[\\<Title \\& "More"\\>](https://example.com/?q="value"&next=%3Cpage%3E)',
+      text: ':<emoji&">: [\\<Title \\& "More"\\>](https://example.com/?q="value"&next=%3Cpage%3E)',
       html: ':&lt;emoji&amp;&quot;&gt;:&nbsp;<a href="https://example.com/?q=&quot;value&quot;&amp;next=&lt;page&gt;">&lt;Title &amp; &quot;More&quot;&gt;</a>&nbsp;',
       fallbackSpec: {
         type: "linkWithEmoji",

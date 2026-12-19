@@ -119,6 +119,8 @@ Or build from the source code:
 
 Since v2.0.0, the two link shortcuts copy both HTML and plain text. Apps that paste the plain-text version receive `[title](url)`, with an emoji prefix such as `:github:` when you use the Slack shortcut and an emoji is available.
 
+Google Sheets range links also include the emoji in both formats when you select the HTML-with-emoji setting.
+
 | Function                                          | Mac            | Windows       |
 | ------------------------------------------------- | -------------- | ------------- |
 | Copy link                                         | `Ctrl+L`       | `Alt+L`       |

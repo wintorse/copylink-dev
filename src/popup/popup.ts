@@ -343,11 +343,11 @@ document.addEventListener("DOMContentLoaded", () => {
   chrome.storage.local.get(
     LINK_FORMAT_STORAGE_KEY,
     (data: LinkFormatStorageData) => {
-      if (chrome.runtime.lastError) {
-        console.error(chrome.runtime.lastError);
-        return;
+      const readError = chrome.runtime.lastError;
+      if (readError) {
+        console.error(readError);
       }
-      const stored = data[LINK_FORMAT_STORAGE_KEY];
+      const stored = readError ? undefined : data[LINK_FORMAT_STORAGE_KEY];
       const format: LinkFormat =
         stored === "html" ||
         stored === "htmlWithEmoji" ||
@@ -374,6 +374,7 @@ document.addEventListener("DOMContentLoaded", () => {
             updateLinkFormat(r.value);
           }
         });
+        r.disabled = false;
       });
     },
   );

@@ -109,8 +109,7 @@ export const copyTextLinkCore = async (
         url: link,
         format: linkFormat,
         emojiName,
-        markdownPlainText:
-          command === "copy-link" || command === "copy-link-for-slack",
+        markdownPlainText: command === "copy-link",
       }),
       successKey,
       failureKey,

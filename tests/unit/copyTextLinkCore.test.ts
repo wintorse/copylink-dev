@@ -145,7 +145,7 @@ describe("copyTextLinkCore / copy-google-sheets-range", () => {
     },
     {
       format: "htmlWithEmoji",
-      text: "[Test Title](https://docs.google.com/spreadsheets/d/abc/edit#gid=0&range=A1:B5)",
+      text: ":google_sheets: [Test Title](https://docs.google.com/spreadsheets/d/abc/edit#gid=0&range=A1:B5)",
       html: ':google_sheets:&nbsp;<a href="https://docs.google.com/spreadsheets/d/abc/edit#gid=0&amp;range=A1:B5">Test Title</a>&nbsp;',
     },
   ])(

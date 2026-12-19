@@ -21,6 +21,8 @@ Copy a page link, a link with a configurable Slack emoji, or the page title alon
 
 Copy link to selected Google Sheets ranges in HTML, HTML with a Slack emoji, Markdown, or plain URL format. Choose emojis and custom website URL patterns in the extension settings, and import or export those settings to share them between installations.
 
+For Google Sheets range links copied as HTML with an emoji, the plain-text Markdown version also includes the emoji.
+
 Supported sites include Google Sheets, Docs, Slides, Drive, GitHub, Jira, Asana, Backlog, Redmine and RedMica, and ReDoc API documentation. Other websites use the page title.
 
 After installation, configure your preferred keyboard shortcuts in the browser's extension shortcut settings. Click the extension icon to customize emojis and the Google Sheets range link format.

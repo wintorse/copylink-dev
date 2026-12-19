@@ -75,7 +75,7 @@ export const buildLinkCopyContent = ({
         };
       }
       const emojiPrefix = emojiName ? `${escapeHtml(emojiName)}&nbsp;` : "";
-      const textPrefix = markdownPlainText && emojiName ? `${emojiName} ` : "";
+      const textPrefix = emojiName ? `${emojiName} ` : "";
       return {
         text: `${textPrefix}${buildMarkdownLink(title, url)}`,
         html: `${emojiPrefix}${htmlLink}`,

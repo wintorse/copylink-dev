@@ -50,7 +50,7 @@ test.describe("Link format settings for copy-google-sheets-range", () => {
     expect(html).not.toContain(":google_sheets:");
   });
 
-  test("htmlWithEmoji format: text is markdown, html has emoji + <a>", async ({
+  test("htmlWithEmoji format: both Markdown text and HTML include an emoji", async ({
     sw,
     context,
   }) => {
@@ -71,10 +71,9 @@ test.describe("Link format settings for copy-google-sheets-range", () => {
     // When: The copy-google-sheets-range command is executed.
     await triggerCommand(sw, page, "copy-google-sheets-range");
 
-    // Then: The clipboard has a Markdown link as text and an emoji plus anchor as HTML.
+    // Then: Both the plain-text Markdown link and the HTML anchor have an emoji prefix.
     const text = await readClipboardText(page);
-    // htmlWithEmoji → plain text is markdown format
-    expect(text).toContain("[テスト spreadsheet]");
+    expect(text).toMatch(/^:google_sheets: \[テスト spreadsheet\]\(/);
     expect(text).toContain("range=C2:E4");
 
     const html = await readClipboardHtml(page);

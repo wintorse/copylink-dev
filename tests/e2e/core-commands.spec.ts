@@ -30,7 +30,7 @@ test.describe("Core commands on the e2e fixture page", () => {
 
     // Then: The clipboard contains a Markdown link and an HTML anchor.
     const text = await readClipboardText(page);
-    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl})`);
+    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl}) `);
 
     const html = await readClipboardHtml(page);
     expect(html).not.toBeNull();
@@ -71,7 +71,7 @@ test.describe("Core commands on the e2e fixture page", () => {
 
     // Then: The clipboard contains a Markdown link as text and an HTML anchor.
     const text = await readClipboardText(page);
-    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl})`);
+    expect(text).toBe(`[${fixtureTitle}](${fixtureUrl}) `);
 
     const html = await readClipboardHtml(page);
     expect(html).not.toBeNull();

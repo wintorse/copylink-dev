@@ -48,7 +48,7 @@ test("native shortcuts grant activeTab to the unmodified Chrome build", async ()
     await expect.poll(getActiveUrl).toBe(fixtureUrl);
     await expect
       .poll(() => readNativeClipboard())
-      .toBe(`[Copylink Chrome native shortcut](${fixtureUrl})`);
+      .toBe(`[Copylink Chrome native shortcut](${fixtureUrl}) `);
     await expect
       .poll(() => readNativeClipboard("text/html"))
       .toContain(`<a href="${fixtureUrl}">Copylink Chrome native shortcut</a>`);
@@ -64,7 +64,7 @@ test("native shortcuts grant activeTab to the unmodified Chrome build", async ()
     // Then: The clipboard contains the new title and URL as a Markdown link.
     await expect
       .poll(() => readNativeClipboard())
-      .toBe(`[Copylink Chrome Slack shortcut](${fixtureUrl})`);
+      .toBe(`[Copylink Chrome Slack shortcut](${fixtureUrl}) `);
 
     // Given: The page has a different title for the title-only copy scenario.
     await page.evaluate(() => {

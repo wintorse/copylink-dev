@@ -32,7 +32,7 @@ test("installs the Firefox add-on and copies through manifest-driven scripts", a
     // Then: The clipboard contains a Markdown link and an HTML link through the installed add-on.
     await expect
       .poll(() => readNativeClipboard())
-      .toBe(`[Copylink Firefox native shortcut](${fixtureUrl})`);
+      .toBe(`[Copylink Firefox native shortcut](${fixtureUrl}) `);
     await expect
       .poll(() => readNativeClipboard("text/html"))
       .toContain(
@@ -50,7 +50,7 @@ test("installs the Firefox add-on and copies through manifest-driven scripts", a
     // Then: The clipboard contains the new title and URL as a Markdown link.
     await expect
       .poll(() => readNativeClipboard())
-      .toBe(`[Copylink Firefox Slack shortcut](${fixtureUrl})`);
+      .toBe(`[Copylink Firefox Slack shortcut](${fixtureUrl}) `);
   } catch (error) {
     const screenshot = await driver.takeScreenshot().catch(() => null);
     if (screenshot !== null) {

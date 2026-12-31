@@ -31,7 +31,7 @@
     "test:firefox-addon": "pnpm build-firefox && playwright test --config playwright.firefox-addon.config.ts"
   },
   "devDependencies": {
-    "@playwright/test": "^1.66.0",
+    "@playwright/test": "^1.66.1",
     "@types/chrome": "^0.3.10",
     "@types/node": "^26.6.12",
     "@types/selenium-webdriver": "^4.35.7",
